@@ -28,6 +28,7 @@ import {
   getSeasonStatusForMonth,
 } from './lib/moroccanTerroir'
 import { sounds } from './lib/soundEffects'
+import { assetUrl } from './lib/assetUrl'
 
 export const App: React.FC = () => {
   const [lang, setLang] = useState<SupportedLanguage>('ar')
@@ -205,7 +206,7 @@ export const App: React.FC = () => {
                   ].map((src, i) => (
                     <img
                       key={i}
-                      src={src}
+                      src={assetUrl(src)}
                       alt=""
                       className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#10b981]/40 shadow-lg"
                     />
@@ -525,7 +526,7 @@ export const App: React.FC = () => {
                                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#10b981]/15 hover:bg-[#10b981] text-[#6ee7b7] hover:text-[#050b07] border border-[#10b981]/30 text-xs font-bold cursor-pointer transition-colors"
                                 >
                                   <img
-                                    src={pItem.imageUrl}
+                                    src={assetUrl(pItem.imageUrl)}
                                     alt=""
                                     className="w-4 h-4 rounded-full object-cover shrink-0"
                                   />

@@ -2,6 +2,11 @@
 
 All notable changes to **LKHODRA (الخضرة والغلة المغربية)** are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- Produce photos are missing on GitHub Pages: the site is served from `/lkhodra/`, but images were requested from root paths (`/images/produce/...`), which point outside the site and return 404. Image sources now go through `assetUrl()`, which resolves them against the Vite base; the `onError` fallback uses it too.
+
 ## [1.0.0] - 2026-11-06
 
 ### Added

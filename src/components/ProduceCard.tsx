@@ -13,6 +13,7 @@ import { STRINGS } from '../i18n/strings'
 import { speakDarija } from '../lib/speech'
 import { getSeasonStatusForMonth, type MoroccanAgroRegion } from '../lib/moroccanTerroir'
 import { getProduceSeasonalOrganRole } from '../data/seasonalOrgans'
+import { assetUrl } from '../lib/assetUrl'
 
 interface ProduceCardProps {
   item: ProduceItem
@@ -126,13 +127,13 @@ export const ProduceCard: React.FC<ProduceCardProps> = ({
       <div className="relative h-56 w-full bg-[#060e09] overflow-hidden border-b border-[#10b981]/15">
         {!imgError ? (
           <img
-            src={activeImgSrc}
+            src={assetUrl(activeImgSrc)}
             alt={displayName}
             loading="lazy"
             onError={(e) => {
-              const fallbackLocal = `/images/produce/${item.id}-1.jpg`
-              if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackLocal)) {
-                e.currentTarget.src = fallbackLocal
+              const fallbackPath = `/images/produce/${item.id}-1.jpg`
+              if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackPath)) {
+                e.currentTarget.src = assetUrl(fallbackPath)
               } else {
                 setImgError(true)
               }

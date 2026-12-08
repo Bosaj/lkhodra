@@ -19,6 +19,7 @@ import type { ProduceItem, MoroccanProduceRecipe } from '../data/types'
 import type { SupportedLanguage } from '../i18n/strings'
 import { STRINGS } from '../i18n/strings'
 import { speakDarija } from '../lib/speech'
+import { assetUrl } from '../lib/assetUrl'
 import { MOROCCAN_PRODUCE_RECIPES } from '../data/recipes'
 import { getProduceSeasonalOrganRole } from '../data/seasonalOrgans'
 
@@ -80,12 +81,12 @@ export const ProduceModal: React.FC<ProduceModalProps> = ({
           {/* Top Hero Header */}
           <div className="relative h-60 sm:h-72 w-full shrink-0 overflow-hidden bg-[#07120c]">
             <img
-              src={activeHeroPhoto.url}
+              src={assetUrl(activeHeroPhoto.url)}
               alt={primaryName}
               onError={(e) => {
-                const fallbackLocal = `/images/produce/${item.id}-1.jpg`
-                if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackLocal)) {
-                  e.currentTarget.src = fallbackLocal
+                const fallbackPath = `/images/produce/${item.id}-1.jpg`
+                if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackPath)) {
+                  e.currentTarget.src = assetUrl(fallbackPath)
                 }
               }}
               className="h-full w-full object-cover opacity-90 transition-all duration-300"
@@ -254,12 +255,12 @@ export const ProduceModal: React.FC<ProduceModalProps> = ({
                       }`}
                     >
                       <img
-                        src={photo.url}
+                        src={assetUrl(photo.url)}
                         alt={photo.captionEn}
                         onError={(e) => {
-                          const fallbackLocal = `/images/produce/${item.id}-1.jpg`
-                          if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackLocal)) {
-                            e.currentTarget.src = fallbackLocal
+                          const fallbackPath = `/images/produce/${item.id}-1.jpg`
+                          if (e.currentTarget.src && !e.currentTarget.src.endsWith(fallbackPath)) {
+                            e.currentTarget.src = assetUrl(fallbackPath)
                           }
                         }}
                         className="h-full w-full object-cover"
