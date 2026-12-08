@@ -18,6 +18,7 @@ import { getSeasonOrganProfileByMonth } from '../data/seasonalOrgans'
 import { MONTHLY_ORGAN_ATLAS } from '../data/monthlyOrgans'
 import { ProduceCard } from './ProduceCard'
 import { sounds } from '../lib/soundEffects'
+import { assetUrl } from '../lib/assetUrl'
 
 interface SeasonalHarvestCalendarProps {
   produceList: ProduceItem[]
@@ -423,7 +424,7 @@ export const SeasonalHarvestCalendar: React.FC<SeasonalHarvestCalendarProps> = (
                             className="inline-flex items-center gap-1.5 rounded-lg border border-[#10b981]/40 bg-[#131f14] px-2.5 py-1 text-xs font-bold text-[#6ee7b7] hover:bg-[#10b981] hover:text-[#050b07] transition"
                           >
                             <img
-                              src={prod.imageUrl}
+                              src={assetUrl(prod.imageUrl)}
                               alt=""
                               className="h-4 w-4 rounded-full object-cover"
                             />

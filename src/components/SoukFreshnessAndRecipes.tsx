@@ -14,6 +14,7 @@ import type { ProduceItem, MoroccanProduceRecipe } from '../data/types'
 import type { SupportedLanguage } from '../i18n/strings'
 import { MOROCCAN_PRODUCE_RECIPES } from '../data/recipes'
 import { searchOpenFoodFactsProduce, type OpenFoodFactsProduceHit } from '../services/agroApis'
+import { assetUrl } from '../lib/assetUrl'
 
 interface SoukFreshnessAndRecipesProps {
   mode: 'recipes' | 'market'
@@ -84,7 +85,7 @@ export const SoukFreshnessAndRecipes: React.FC<SoukFreshnessAndRecipesProps> = (
                   >
                     <div className="relative h-36 w-full overflow-hidden">
                       <img
-                        src={rec.imageUrl}
+                        src={assetUrl(rec.imageUrl)}
                         alt={rec.titleFrench}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
